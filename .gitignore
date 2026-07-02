@@ -1,0 +1,23 @@
+# dependencies / builds
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# local tool state
+.gstack/
+.DS_Store
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# session artifacts
+.claude/scheduled_tasks.lock

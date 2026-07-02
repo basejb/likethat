@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* likethat tokens — synthesized from mastra.ai DNA (docs/likethat/DESIGN.md) */
+:root {
+  --background: #050505;
+  --surface-1: #0a0a0a;
+  --surface-2: #101010;
+  --surface-3: #161616;
+  --surface-4: #1c1c1c;
+  --foreground: #d6d6d6;
+  --heading: #f2f2f2;
+  --muted: #949494;
+  --subtle: #6e6e6e;
+  --border-soft: #ffffff12;
+  --border-strong: #ffffff1f;
+  --border-solid: #2b2b2b;
+  --primary: oklch(0.74 0.17 295);
+  --spectrum-a: #8b5cf6;
+  --spectrum-b: #22d3ee;
+  --spectrum-c: #a3e635;
+  --success: #9cff76;
+  --shadow-frame: 0 14px 48px -36px rgba(0, 0, 0, 0.85);
+  --ease-brand: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border-soft: var(--border-soft);
+  --color-border-strong: var(--border-strong);
+  --color-border-solid: var(--border-solid);
+  --color-primary: var(--primary);
+  --color-spectrum-a: var(--spectrum-a);
+  --color-spectrum-b: var(--spectrum-b);
+  --color-spectrum-c: var(--spectrum-c);
+  --color-success: var(--success);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-bricolage);
+  --font-mono: var(--font-jetbrains);
+  --radius-card: 24px;
+  --radius-panel: 14px;
+  --shadow-frame: 0 14px 48px -36px rgba(0, 0, 0, 0.85);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  color: var(--heading);
+}
+
+/* signature spectrum gradient — DNA strand motif */
+.spectrum-text {
+  background: linear-gradient(
+    100deg,
+    var(--spectrum-a),
+    var(--spectrum-b) 55%,
+    var(--spectrum-c)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.spectrum-line {
+  background: linear-gradient(
+    90deg,
+    var(--spectrum-a),
+    var(--spectrum-b) 55%,
+    var(--spectrum-c)
+  );
+}
+
+/* grain overlay — mastra-style noise texture (apply to a relative container) */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.12);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-aurora {
+  animation: aurora-drift 24s ease-in-out infinite alternate;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s var(--ease-brand) both;
+}
+
+.animate-dash {
+  animation: dash-flow 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora,
+  .animate-fade-up,
+  .animate-dash {
+    animation: none;
+  }
+  .animate-fade-up {
+    opacity: 1;
+    transform: none;
+  }
+}
