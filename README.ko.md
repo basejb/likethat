@@ -10,6 +10,25 @@
 
 **도그푸딩 쇼케이스:** 이 레포의 랜딩페이지 [`site/`](site/)와 디자인 문서 [`docs/likethat/`](docs/likethat/)는 이 스킬을 **이 레포 자신에게** 실행해 만든 결과물입니다 — 참고는 [mastra.ai](https://mastra.ai), 빈 디렉토리에서 완성된 랜딩페이지까지 한 번의 요청.
 
+## 빠른 시작
+
+```bash
+# 1. 스킬 받기
+git clone https://github.com/basejb/likethat
+cd likethat
+
+# 2. ~/.claude/ 로 전역 설치 (심링크 아닌 복사 — 어느 레포에서든 동작,
+#    이 클론을 지워도 유지됨)
+node scripts/install-global.mjs
+
+# 3. 스타일을 입히고 싶은 프로젝트에서 실행
+cd ~/your-project
+claude
+> /likethat https://mastra.ai
+```
+
+Cursor·Codex·Windsurf·Gemini CLI·OpenCode·Copilot·Amazon Q·Continue·Augment 사용자는 이 레포의 플랫폼 디렉토리(`.cursor/`, `.codex/`, …)에서 해당 커맨드 파일을 프로젝트로 복사하면 됩니다 — 전부 같은 SKILL.md에서 생성됩니다.
+
 ## 구성
 
 ```
@@ -84,15 +103,6 @@ docs/likethat/dna/<이름>.md        # 참고별 추출 DNA 리포트 (감사용
 > **경로는 하드코딩이 아니라 탐지됩니다.** Phase 0에서 레포 구조를 감지해 실제 엔트리 포인트를 찾습니다 — 예: Next App Router면 `src/app/globals.css`+`src/app/layout.tsx`, Vite면 `src/index.css`+`src/main.tsx`, Remix면 `app/root.tsx`, Next Pages Router면 `pages/_app.tsx`. **모노레포**(`apps/`·`packages/`·workspaces)면 어느 앱/패키지에 적용할지 먼저 물어본 뒤 그 대상 기준으로 씁니다. 인식 가능한 웹 엔트리가 없으면 루트에 임의로 만들지 않고 사용자에게 위치를 확인합니다.
 
 모든 산출물 경로는 **현재 레포(또는 선택한 모노레포 대상) 기준 상대경로**라, 전역 설치해도 어느 프로젝트에서 호출하든 그 구조에 맞게 동작합니다.
-
-## 전역 설치 (어디서든 사용)
-
-스킬과 두 서브에이전트를 `~/.claude/` 로 복사(심링크 아님 — 이 레포를 지워도 유지):
-
-```bash
-node scripts/install-global.mjs        # 설치/갱신
-node scripts/install-global.mjs --dry-run   # 미리보기 (복사 안 함)
-```
 
 ## 스킬 수정 시
 

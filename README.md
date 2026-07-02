@@ -10,6 +10,25 @@ It does not copy any single reference file-for-file or pixel-for-pixel. It reads
 
 **See it on itself:** the landing page in [`site/`](site/) and the design docs in [`docs/likethat/`](docs/likethat/) were produced by running this skill on this very repository, with [mastra.ai](https://mastra.ai) as the reference — one command, from empty directory to built landing page.
 
+## Quick start
+
+```bash
+# 1. Get the skill
+git clone https://github.com/basejb/likethat
+cd likethat
+
+# 2. Install it into ~/.claude/ (a copy, not a symlink — works in every repository,
+#    and keeps working after you delete this clone)
+node scripts/install-global.mjs
+
+# 3. Run it in the project you want restyled
+cd ~/your-project
+claude
+> /likethat https://mastra.ai
+```
+
+Using Cursor, Codex, Windsurf, Gemini CLI, OpenCode, Copilot, Amazon Q, Continue, or Augment instead? Copy the matching command file from this repo's platform directory (`.cursor/`, `.codex/`, …) into your project — each one is generated from the same SKILL.md.
+
 ## What it produces
 
 Every output path is relative to the repository you run the skill in (or, in a monorepo, the app/package you pick). Nothing is written outside that repository.
@@ -95,15 +114,6 @@ Paths are detected in step 0, not hardcoded. The skill finds the repository's re
 | Astro | layout CSS | `src/layouts/*.astro` |
 
 In a monorepo (`workspaces`, `apps/`, `packages/`, or `pnpm-workspace.yaml`), the skill lists the candidate apps/packages and asks which one to write into before it writes anything. If it finds no web entry points it can target, it asks you where to put the files instead of creating any at the repository root.
-
-## Install for use in any repository
-
-Copy the skill and both subagents into `~/.claude/` (a copy, not a symlink — it stays after this repository is deleted):
-
-```bash
-node scripts/install-global.mjs            # install or update
-node scripts/install-global.mjs --dry-run  # print target paths, copy nothing
-```
 
 ## After editing the skill
 
