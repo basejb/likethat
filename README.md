@@ -4,6 +4,8 @@ English · [한국어](README.ko.md)
 
 > Steal the mood, not the pixels.
 
+![likethat — one command turns a reference site into your own design system](docs/hero.png)
+
 Point it at one or more repositories or websites whose design you like — `/likethat https://mastra.ai` — and it makes your project look *like that*. It reads their colors, fonts, spacing, radii, shadows, motion, layout, and wording, then writes a version that fits the project you run it in — straight into that project's code. It ships as a Claude Code skill plus two subagents.
 
 It does not copy any single reference file-for-file or pixel-for-pixel. It reads the style values from every reference, asks you a few questions about the project it is running in, picks and adjusts values that fit that project, writes them to a design-system document, and edits your code to use them.
